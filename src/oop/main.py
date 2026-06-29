@@ -3,8 +3,14 @@ class Model:
     def calc(self):
         return "calc called"
 
+    @staticmethod
+    def stc_calc():
+        return "static calc called"
+
+
 def try_model():
     print(Model().calc())
+    print(Model.stc_calc())
 
 class Pojo:
 

@@ -1,5 +1,7 @@
 # https://www.youtube.com/watch?v=quh7z1q7-uc
 
+from oop.models import User
+
 def print_hi(name):
     print(f'Hi, {name}')
 
@@ -57,9 +59,20 @@ def try_map():
     results2.update({"1": "One1"})
     print(results2)
 
+def try_obj_list():
+    u1 = User("id-1", "password-1", True)
+    u2 = User("id-2", "password-2", None)
+
+    users = list()
+    users.append(u1)
+    users.append(u2)
+    for usr in users:
+        print(f'User {usr.id}, name {usr.name}, is-active {True == usr.active}')
+
 
 if __name__ == '__main__':
     #print_hi('Mate')
     #try_set()
     #try_list()
-    try_map()
+    #try_map()
+    try_obj_list()

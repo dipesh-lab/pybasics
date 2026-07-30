@@ -1,4 +1,3 @@
-
 class Model:
     def calc(self):
         return "calc called"
@@ -15,16 +14,19 @@ def try_model():
 class Pojo:
 
     def __init__(self, name, typ = None):
-        self.name = name
+        self._name = name
         self.typ = typ
+
+    def get_name(self) -> str:
+        return self._name
 
 
 def try_pojo():
     pojo = Pojo("Def", "DefPojo")
-    print(f'Name {pojo.name}, type {pojo.typ}')
+    print(f'Name {pojo.get_name()}, type {pojo.typ}')
 
     none_pojo = Pojo("Def")
-    print(f'Name {none_pojo.name}, type {none_pojo.typ}')
+    print(f'Name {none_pojo.get_name()}, type {none_pojo.typ}')
 
     items = list()
     results = set()
@@ -37,6 +39,11 @@ def try_pojo():
     print(f'Results {results}')
 
 
+def try_tuple():
+    vals: tuple[int, int, str] = (1, 4, "Apple")
+    print(vals[0], vals[1], vals[2])
+
 if __name__ == "__main__":
     try_model()
     try_pojo()
+    try_tuple()

@@ -1,3 +1,4 @@
+from abc import abstractmethod, ABC
 from dataclasses import dataclass
 
 class User:
@@ -27,3 +28,18 @@ class Product:
     id: str
     name: str
     price: float | int
+
+
+class Lambda(ABC):
+
+    @abstractmethod
+    def function_name(self) -> str:
+        pass
+
+class JavaLambda(Lambda):
+    def function_name(self) -> str:
+        return "Java Lambda"
+
+class PyLambda(Lambda):
+    def function_name(self) -> str:
+        return "Python Lambda"
